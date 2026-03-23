@@ -73,8 +73,30 @@ class ProjectHomePanel(QWidget):
             item.setData(256, project_path)
             self.recent_projects_list.addItem(item)
 
+    def focus_primary_field(self) -> None:
+        self.project_name_edit.setFocus()
+        self.project_name_edit.selectAll()
+
+    def reset_project_form(self) -> None:
+        self.project_name_edit.setText("Novo Projeto")
+        self.description_edit.clear()
+        self.parent_dir_edit.setText(str(self.project_service.default_project_parent()))
+        self.focus_primary_field()
+
+    def load_project_directory(self, project_dir: Path) -> None:
+        try:
+            project = self.project_service.load_project(Path(project_dir))
+        except Exception as exc:
+            QMessageBox.critical(self, "Falha ao abrir projeto", str(exc))
+            return
+        self.project_loaded.emit(project)
+
     def _choose_parent_directory(self) -> None:
-        selected = QFileDialog.getExistingDirectory(self, "Escolher pasta base", self.parent_dir_edit.text())
+        selected = QFileDialog.getExistingDirectory(
+            self,
+            "Escolher pasta base",
+            self.parent_dir_edit.text(),
+        )
         if selected:
             self.parent_dir_edit.setText(selected)
 
@@ -94,10 +116,4 @@ class ProjectHomePanel(QWidget):
 
     def _open_recent_project(self, item: QListWidgetItem) -> None:
         project_path = item.data(256)
-        try:
-            project = self.project_service.load_project(Path(project_path))
-        except Exception as exc:
-            QMessageBox.critical(self, "Falha ao abrir projeto", str(exc))
-            return
-        self.project_loaded.emit(project)
-
+        self.load_project_directory(Path(project_path))

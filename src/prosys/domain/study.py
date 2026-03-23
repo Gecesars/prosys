@@ -1,25 +1,30 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 
 from prosys.domain.propagation import PropagationParameters
 from prosys.domain.site import Site
 
 
-class StudyMode(str, Enum):
+class StudyMode(StrEnum):
     POINT_TO_POINT = "point_to_point"
     COVERAGE = "coverage"
 
 
-class OutputFormat(str, Enum):
+class OutputFormat(StrEnum):
     PNG = "png"
     JPG = "jpg"
     GEOTIFF = "geotiff"
 
 
-class AltitudeReference(str, Enum):
+class CoverageValueMode(StrEnum):
+    DBM = "dbm"
+    DBUV_M = "dbuv_m"
+
+
+class AltitudeReference(StrEnum):
     AGL = "agl"
     MSL = "msl"
 
@@ -33,6 +38,7 @@ class StudyDefinition:
     receiver: Site | None = None
     coverage_rx_height_m: float = 10.0
     coverage_radius_km: float = 30.0
+    coverage_value_mode: CoverageValueMode = CoverageValueMode.DBM
     output_basename: str = "coverage"
     output_format: OutputFormat = OutputFormat.PNG
     generate_kml: bool = True

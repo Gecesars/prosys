@@ -45,7 +45,10 @@ class WorkspaceManager:
     def write_project_metadata(self, project: Project) -> Path:
         workspace = self.initialize_project_workspace(project.root_dir)
         metadata_file = workspace.metadata_dir / "project.json"
-        metadata_file.write_text(json.dumps(project.to_dict(), indent=2, ensure_ascii=True), encoding="utf-8")
+        metadata_file.write_text(
+            json.dumps(project.to_dict(), indent=2, ensure_ascii=True),
+            encoding="utf-8",
+        )
         return metadata_file
 
     def create_run_workspace(self, project: Project, study_name: str) -> Path:

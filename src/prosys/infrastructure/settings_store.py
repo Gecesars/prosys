@@ -4,10 +4,12 @@ import json
 from pathlib import Path
 from typing import Any
 
-
 DEFAULT_SETTINGS: dict[str, Any] = {
     "recent_projects": [],
     "last_project_parent": "",
+    "main_window_geometry": "",
+    "main_window_state": "",
+    "main_window_layout_version": 0,
 }
 
 

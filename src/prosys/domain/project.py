@@ -1,12 +1,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 
 def utc_now_iso() -> str:
-    return datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    return datetime.now(UTC).replace(microsecond=0).isoformat()
 
 
 @dataclass(slots=True)
@@ -42,7 +42,7 @@ class Project:
         }
 
     @classmethod
-    def from_dict(cls, data: dict[str, str]) -> "Project":
+    def from_dict(cls, data: dict[str, str]) -> Project:
         return cls(
             name=data["name"],
             description=data.get("description", ""),
@@ -50,4 +50,3 @@ class Project:
             created_at=data.get("created_at", utc_now_iso()),
             updated_at=data.get("updated_at", utc_now_iso()),
         )
-

@@ -1,13 +1,12 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from enum import Enum
-from pathlib import Path
+from enum import StrEnum
 
 from prosys.domain.artifacts import ExecutionArtifact
 
 
-class ExecutionStatus(str, Enum):
+class ExecutionStatus(StrEnum):
     PENDING = "pending"
     RUNNING = "running"
     SUCCEEDED = "succeeded"
@@ -38,7 +37,7 @@ class SimulationSummary:
     received_power_dbm: float | None = None
     line_of_sight_available: bool | None = None
     notes: str = ""
-    details: dict[str, str | float | bool] = field(default_factory=dict)
+    details: dict[str, object] = field(default_factory=dict)
 
 
 @dataclass(slots=True)

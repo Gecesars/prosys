@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 from pathlib import Path
 
 
-class ArtifactKind(str, Enum):
+class ArtifactKind(StrEnum):
     MAP = "map"
     REPORT = "report"
     KML = "kml"
@@ -20,4 +20,3 @@ class ExecutionArtifact:
     kind: ArtifactKind
     path: Path
     description: str
-

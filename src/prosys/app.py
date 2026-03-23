@@ -18,8 +18,6 @@ def main() -> int:
     logging.getLogger(__name__).info("Starting Prosys")
 
     window = MainWindow(context)
-    window.resize(1520, 920)
     window.show()
 
     return app.exec()
-

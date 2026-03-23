@@ -32,7 +32,12 @@ class ProjectService:
             return Path(last_parent)
         return self.path_manager.default_project_parent()
 
-    def create_project(self, name: str, description: str, parent_directory: Path | None = None) -> Project:
+    def create_project(
+        self,
+        name: str,
+        description: str,
+        parent_directory: Path | None = None,
+    ) -> Project:
         parent_directory = Path(parent_directory or self.default_project_parent())
         parent_directory.mkdir(parents=True, exist_ok=True)
         project_dir = parent_directory / _slugify(name)
@@ -67,4 +72,3 @@ class ProjectService:
             if (candidate / ".prosys" / "project.json").exists():
                 valid_paths.append(candidate)
         return valid_paths
-

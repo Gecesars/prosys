@@ -9,6 +9,7 @@ description = "Desktop application for RF coverage studies built from scratch in
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
+  "matplotlib>=3.9",
   "PyQt6>=6.7",
   "PyQt6-WebEngine>=6.7",
   "platformdirs>=4.3",

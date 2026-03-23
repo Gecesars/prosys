@@ -53,7 +53,11 @@ class ExecutionPanel(QWidget):
         self.plan_text.setPlainText(plan_text)
 
     def set_simulation_result(self, summary: SimulationSummary) -> None:
-        rx_power = "-" if summary.received_power_dbm is None else f"{summary.received_power_dbm:.2f} dBm"
+        rx_power = (
+            "-"
+            if summary.received_power_dbm is None
+            else f"{summary.received_power_dbm:.2f} dBm"
+        )
         los = "-"
         if summary.line_of_sight_available is not None:
             los = "sim" if summary.line_of_sight_available else "nao"
@@ -61,13 +65,52 @@ class ExecutionPanel(QWidget):
             f"Estudo: {summary.study_name}",
             f"Modo: {summary.mode}",
             f"Motor: {summary.engine_name}",
-            f"Distancia: {summary.distance_km:.3f} km" if summary.distance_km is not None else "Distancia: -",
-            f"Horizonte: {summary.horizon_km:.3f} km" if summary.horizon_km is not None else "Horizonte: -",
-            f"Perda: {summary.path_loss_db:.2f} dB" if summary.path_loss_db is not None else "Perda: -",
+            (
+                f"Distancia: {summary.distance_km:.3f} km"
+                if summary.distance_km is not None
+                else "Distancia: -"
+            ),
+            (
+                f"Horizonte: {summary.horizon_km:.3f} km"
+                if summary.horizon_km is not None
+                else "Horizonte: -"
+            ),
+            (
+                f"Perda: {summary.path_loss_db:.2f} dB"
+                if summary.path_loss_db is not None
+                else "Perda: -"
+            ),
             f"Potencia recebida: {rx_power}",
             f"Linha de visada: {los}",
             "",
             summary.notes,
         ]
+        details = summary.details
+        if "coverage_metric_label" in details:
+            lines.extend(
+                [
+                    "",
+                    f"Metrica raster: {details['coverage_metric_label']}",
+                    f"Grade raster: {details.get('coverage_grid_size', '-')}",
+                    (
+                        "Faixa raster: "
+                        f"{float(details['coverage_minimum_value']):.2f} a "
+                        f"{float(details['coverage_maximum_value']):.2f}"
+                    ),
+                ]
+            )
+        if "coverage_preview_path" in details:
+            lines.append(f"Preview raster: {details['coverage_preview_path']}")
+        if "profile_clearance_m" in details:
+            lines.extend(
+                [
+                    "",
+                    (
+                        "Clearance minimo do perfil: "
+                        f"{float(details['profile_clearance_m']):.2f} m"
+                    ),
+                ]
+            )
+        if "profile_plot_path" in details:
+            lines.append(f"Grafico de perfil: {details['profile_plot_path']}")
         self.result_text.setPlainText("\n".join(lines))
-

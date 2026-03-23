@@ -1,0 +1,7 @@
+matplotlib>=3.9
+PyQt6>=6.7
+PyQt6-WebEngine>=6.7
+platformdirs>=4.3
+pytest>=8.3
+pytest-qt>=4.4
+ruff>=0.11

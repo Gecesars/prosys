@@ -1,15 +1,15 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
-from enum import Enum
+from enum import StrEnum
 
 
-class PropagationModel(str, Enum):
+class PropagationModel(StrEnum):
     ITM = "itm"
     ITWOM = "itwom"
 
 
-class Polarization(str, Enum):
+class Polarization(StrEnum):
     HORIZONTAL = "horizontal"
     VERTICAL = "vertical"
 
@@ -38,4 +38,3 @@ class PropagationParameters:
             raise ValueError("Fraction of situations must be greater than 0 and at most 1.")
         if not 0.0 < self.fraction_of_time <= 1.0:
             raise ValueError("Fraction of time must be greater than 0 and at most 1.")
-
